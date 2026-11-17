@@ -34,18 +34,22 @@ weylin-wagnon-resume/
 └── src/                       # PDF generation source code
     ├── package.json
     ├── resume-data.ts         # Structured resume content and skills
-    ├── resume.tsx             # React PDF layout/styling and displayed skill lists
+    ├── resume.tsx             # Two-page React PDF layout/styling
+    ├── resume-onepage.tsx     # Compact React PDF layout/styling
     ├── generate.tsx           # Generates the default/base resume
     └── generate-batch.tsx     # Generates all customized resumes from role configs
 ```
 
 ## PDF Generation
 - **Library:** `@react-pdf/renderer` (React PDF)
-- **How it works:** Structured content and skills live in `resume-data.ts`; `resume.tsx` contains styling/layout and separate hardcoded lists of displayed skills.
+- **How it works:** Structured content, skill categories, and highlight defaults live in `resume-data.ts`. Both layouts render that shared data; compact selection rules preserve the one-page resume's curated subset.
 - **Base resume and website PDF:** `cd src && npm ci && npm run build`
 - The build saves a dated archive in `outputs/` and automatically updates `outputs/resume.pdf`, the stable URL used by the website. A failed render leaves the published PDF unchanged.
 - Commit and push `outputs/resume.pdf` along with the source changes to publish on GitHub Pages. Building updates the local website artifact; it does not commit or push automatically. Older published PDF URLs remain available.
-- **All customized resumes:** `cd src && npx tsx generate-batch.tsx`
+- **One-page resume:** `cd src && npm run generate:onepage`
+- **All customized resumes:** `cd src && npm run generate:batch`
+- Compact and batch generation create their output directories when needed and do not replace the website PDF. Batch generation attempts every role and writes an index of successful outputs; if any role fails, it logs the errors and exits nonzero.
+- **Verification:** `cd src && npm test && npm run typecheck`. Tests generate temporary PDFs, including a full batch failure/recovery check.
 
 ### Resume Customization System
 
@@ -75,7 +79,7 @@ Compare the revised bullet with neighboring bullets and the rest of the same rol
 
 ### When adding or changing a skill
 
-Update both `src/resume-data.ts` and the appropriate hardcoded display list in `src/resume.tsx`; changing the structured data alone does not update the visible skill pills. Check for an existing entry before adding one and choose the category by the tool's purpose—for example, Prisma under Libraries and Kafka under Infra. Regenerate the PDF, confirm the skill appears in the intended section, and inspect wrapping and page count.
+Update the shared skill definitions in `src/resume-data.ts`; the layouts do not maintain their own skill lists. Check for an existing entry before adding one and choose the category by the tool's purpose—for example, Prisma under Libraries and Kafka under Infra. Review the compact selection and per-layout highlight defaults when changing a skill. Use canonical labels such as `Node.js` and `Claude API` in new role configurations; existing `Node` and `Claude` overrides remain supported. Regenerate both PDFs, confirm the intended labels and highlights, and inspect wrapping and page count.
 
 ### When receiving feedback:
 1. Save feedback to `content/feedback/YYYY-MM-DD-source.md`
@@ -132,7 +136,7 @@ Add an entry to the `roleConfigs` array:
 
 #### 3. Generate the PDF
 ```bash
-cd src && npx tsx generate-batch.tsx
+cd src && npm run generate:batch
 ```
 The new PDF appears in `outputs/resumes/` with a slugified filename.
 

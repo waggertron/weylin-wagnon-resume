@@ -5,10 +5,11 @@
   "main": "index.js",
   "scripts": {
     "build": "npm run generate",
-    "test": "node --test publish.test.cjs",
+    "test": "tsx --test *.test.cjs *.test.ts",
     "typecheck": "tsc --noEmit",
     "generate": "tsx generate.tsx",
-    "generate:onepage": "tsx generate-onepage.tsx"
+    "generate:onepage": "tsx generate-onepage.tsx",
+    "generate:batch": "tsx generate-batch.tsx"
   },
   "keywords": [],
   "author": "",

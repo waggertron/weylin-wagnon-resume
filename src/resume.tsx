@@ -1,7 +1,7 @@
 import React from "react";
 import { Document, Page, Text, View, StyleSheet, Link, Font } from "@react-pdf/renderer";
 import path from "path";
-import { resumeData } from "./resume-data";
+import { resumeData, normalizeSkillName } from "./resume-data";
 
 // Register Lora (serif, matches Stephanie's Georgia)
 const fontsDir = path.join(__dirname, "assets", "fonts");
@@ -344,7 +344,7 @@ interface ResumeProps {
 export const Resume = ({ titleOverride, highlightSkillsOverride }: ResumeProps = {}) => {
   const d = { ...resumeData, title: titleOverride || resumeData.title };
 
-  const highlightSkills = highlightSkillsOverride || ["Go", "Python", "TypeScript", "AWS", "Docker", "Kubernetes", "React", "Next.js"];
+  const highlightSkills = highlightSkillsOverride?.map(normalizeSkillName);
 
   return (
     <Document>
@@ -395,68 +395,16 @@ export const Resume = ({ titleOverride, highlightSkillsOverride }: ResumeProps =
 
             <Text style={s.sidebarSectionTitle}>Core Skills</Text>
 
-            <View style={s.skillCategory} wrap={false}>
-              <Text style={s.skillCategoryLabel}>Languages</Text>
-              <View style={s.pillRow}>
-                {["JavaScript", "Python", "Go", "TypeScript", "SQL"].map((sk) => (
-                  <Pill key={sk} text={sk} highlight={highlightSkills.includes(sk) || (!highlightSkillsOverride && ["JavaScript", "Python", "Go"].includes(sk))} />
-                ))}
+            {d.skills.core.map(section => (
+              <View key={section.label} style={s.skillCategory} wrap={false}>
+                <Text style={s.skillCategoryLabel}>{section.label}</Text>
+                <View style={s.pillRow}>
+                  {section.items.map(name => (
+                    <Pill key={name} text={name} highlight={(highlightSkills ?? section.highlighted).includes(name)} />
+                  ))}
+                </View>
               </View>
-            </View>
-
-            <View style={s.skillCategory} wrap={false}>
-              <Text style={s.skillCategoryLabel}>Backend</Text>
-              <View style={s.pillRow}>
-                {["Node.js", "Express", "FastAPI", "Flask", "Gin", "Django", "Nginx"].map((sk) => (
-                  <Pill key={sk} text={sk} highlight={highlightSkills.includes(sk) || (!highlightSkillsOverride && ["Express", "FastAPI", "Flask"].includes(sk))} />
-                ))}
-              </View>
-            </View>
-
-            <View style={s.skillCategory} wrap={false}>
-              <Text style={s.skillCategoryLabel}>Infra</Text>
-              <View style={s.pillRow}>
-                {["AWS", "Docker", "Kubernetes", "Terraform", "Linux", "Argo", "Kafka"].map((sk) => (
-                  <Pill key={sk} text={sk} highlight={highlightSkills.includes(sk)} />
-                ))}
-              </View>
-            </View>
-
-            <View style={s.skillCategory} wrap={false}>
-              <Text style={s.skillCategoryLabel}>Data</Text>
-              <View style={s.pillRow}>
-                {["PostgreSQL", "DynamoDB", "MongoDB", "Redis", "MySQL", "GraphQL"].map((sk) => (
-                  <Pill key={sk} text={sk} highlight={highlightSkills.includes(sk) || (!highlightSkillsOverride && sk !== "GraphQL")} />
-                ))}
-              </View>
-            </View>
-
-            <View style={s.skillCategory} wrap={false}>
-              <Text style={s.skillCategoryLabel}>Frontend</Text>
-              <View style={s.pillRow}>
-                {["React", "Next.js", "HTML", "CSS", "Tailwind", "WebSockets", "SSE"].map((sk) => (
-                  <Pill key={sk} text={sk} highlight={highlightSkills.includes(sk) || (!highlightSkillsOverride && ["HTML", "CSS"].includes(sk))} />
-                ))}
-              </View>
-            </View>
-
-            <View style={s.skillCategory} wrap={false}>
-              <Text style={s.skillCategoryLabel}>AI & ML</Text>
-              <View style={s.pillRow}>
-                {["LLMs", "Claude API", "Codex", "Gemini", "Cursor", "DeepSeek", "Prompt Eng.", "Instructor", "LangChain", "RAG", "MLOps", "PyTorch", "Scikit-Learn"].map((sk) => (
-                  <Pill key={sk} text={sk} highlight={highlightSkills.includes(sk) || (!highlightSkillsOverride && ["LLMs", "Claude API", "Prompt Eng."].includes(sk))} />
-                ))}
-              </View>
-            </View>
-
-            <View style={s.skillCategory} wrap={false}>
-              <Text style={s.skillCategoryLabel}>Practices</Text>
-              <View style={s.pillRow}>
-                {["API Design", "System Design", "CI/CD", "TDD", "GitOps", "Microservices", "CQRS", "Event-Driven", "Serverless"].map((sk) => (
-                  <Pill key={sk} text={sk} highlight={highlightSkills.includes(sk) || (!highlightSkillsOverride && sk === "API Design")} />
-                ))}
-              </View>
-            </View>
+            ))}
 
           </View>
 
@@ -495,44 +443,16 @@ export const Resume = ({ titleOverride, highlightSkillsOverride }: ResumeProps =
 
           {/* Sidebar — Page 2: Interests + Additional Skills */}
           <View style={s.sidebarPage2}>
-            <Text style={s.sidebarSectionTitle}>Libraries</Text>
-            <View style={s.pillRow}>
-              {["SQLAlchemy", "GORM", "Prisma", "Pydantic", "Axios", "Socket.io",
-                "Pandas", "NumPy", "Boto3", "Jest",
-              ].map((sk) => (
-                <Pill key={sk} text={sk} />
-              ))}
-            </View>
-
-            <Text style={s.sidebarSectionTitle}>Services</Text>
-            <View style={s.pillRow}>
-              {["Stripe", "PayPal", "HyperWallet", "Twilio", "Algolia",
-                "CloudSearch", "Contentful", "Sentry", "Datadog",
-                "Shopify", "Squarespace", "Stytch",
-              ].map((sk) => (
-                <Pill key={sk} text={sk} />
-              ))}
-            </View>
-
-            <Text style={s.sidebarSectionTitle}>Cloud</Text>
-            <View style={s.pillRow}>
-              {["EC2", "S3", "SQS", "Lambda", "SNS", "SES", "Secrets Mgr",
-                "EKS", "ECS", "ECR", "Step Functions", "WAF", "CloudFront",
-                "CodeDeploy", "Terraform Cloud", "GitHub Actions",
-              ].map((sk) => (
-                <Pill key={sk} text={sk} />
-              ))}
-            </View>
-
-            <Text style={s.sidebarSectionTitle}>Additional Skills</Text>
-            <View style={s.pillRow}>
-              {["Distributed Systems", "Docker Compose", "Prometheus", "Grafana",
-                "OpenAPI", "OAuth", "Git", "Playwright", "Pytest", "FFMPEG",
-                "TensorFlow", "NLP",
-              ].map((sk) => (
-                <Pill key={sk} text={sk} />
-              ))}
-            </View>
+            {d.skills.additional.map(section => (
+              <React.Fragment key={section.label}>
+                <Text style={s.sidebarSectionTitle}>{section.label}</Text>
+                <View style={s.pillRow}>
+                  {section.items.map(name => (
+                    <Pill key={name} text={name} />
+                  ))}
+                </View>
+              </React.Fragment>
+            ))}
 
             <Text style={s.sidebarSectionTitle}>Education</Text>
             <Text style={s.eduSchool}>{d.education.school}</Text>

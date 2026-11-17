@@ -4,13 +4,19 @@
 # Allowed top-level files
 !.gitignore
 !index.html
+!TODO.md
 !.codex/
 !.codex/.gitkeep
 !src/
 !src/resume-data.ts
 !src/resume.tsx
+!src/resume-onepage.tsx
 !src/generate.tsx
+!src/generate-onepage.tsx
+!src/generate-batch.tsx
 !src/publish.test.cjs
+!src/batch.test.cjs
+!src/skills.test.ts
 !src/package.json
 !src/package-lock.json
 !src/tsconfig.json
@@ -21,6 +27,11 @@
 !src/assets/fonts/Lora-Regular.ttf
 !src/assets/fonts/Lora-Bold.ttf
 !src/assets/fonts/Lora-Italic.ttf
+!plans/
+!plans/2026-11-17-repo-cleanup.md
+!content/
+!content/versions/
+!content/versions/2026-11-17-skill-data-cleanup.md
 
 # Allow the outputs directory itself, but ignore everything inside…
 !outputs/

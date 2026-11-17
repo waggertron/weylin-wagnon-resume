@@ -1,3 +1,77 @@
+interface CoreSkillSection {
+  label: string;
+  items: string[];
+  highlighted: string[];
+  compact: { omit: string[]; append: string[]; highlighted: string[] };
+}
+
+// Canonical skill labels and presentation order. Compact selectors preserve
+// the intentionally shorter one-page selection without a second skill catalog.
+const coreSkillSections: CoreSkillSection[] = [
+  {
+    label: "Languages",
+    items: ["JavaScript", "Python", "Go", "TypeScript", "SQL"],
+    highlighted: ["JavaScript", "Python", "Go", "TypeScript"],
+    compact: { omit: [], append: ["Node.js"], highlighted: ["JavaScript", "Python", "Go", "Node.js"] },
+  },
+  {
+    label: "Backend",
+    items: ["Node.js", "Express", "FastAPI", "Flask", "Gin", "Django", "Nginx"],
+    highlighted: ["Express", "FastAPI", "Flask"],
+    compact: { omit: ["Node.js", "Nginx"], append: [], highlighted: ["Express", "FastAPI", "Flask"] },
+  },
+  {
+    label: "Infra",
+    items: ["AWS", "Docker", "Kubernetes", "Terraform", "Linux", "Argo", "Kafka"],
+    highlighted: ["AWS", "Docker", "Kubernetes"],
+    compact: { omit: ["Kafka"], append: [], highlighted: ["AWS", "Docker", "Kubernetes"] },
+  },
+  {
+    label: "Data",
+    items: ["PostgreSQL", "DynamoDB", "MongoDB", "Redis", "MySQL", "GraphQL"],
+    highlighted: ["PostgreSQL", "DynamoDB", "MongoDB", "Redis", "MySQL"],
+    compact: { omit: ["GraphQL"], append: [], highlighted: ["PostgreSQL", "DynamoDB", "MongoDB", "Redis"] },
+  },
+  {
+    label: "Frontend",
+    items: ["React", "Next.js", "HTML", "CSS", "Tailwind", "WebSockets", "SSE"],
+    highlighted: ["React", "Next.js", "HTML", "CSS"],
+    compact: { omit: ["SSE"], append: [], highlighted: ["React", "Next.js"] },
+  },
+  {
+    label: "AI & ML",
+    items: ["LLMs", "Claude API", "Codex", "Gemini", "Cursor", "DeepSeek", "Prompt Eng.", "Instructor", "LangChain", "RAG", "MLOps", "PyTorch", "Scikit-Learn"],
+    highlighted: ["LLMs", "Claude API", "Prompt Eng."],
+    compact: { omit: ["Codex", "Gemini", "Cursor", "DeepSeek", "Instructor", "MLOps", "Scikit-Learn"], append: ["TensorFlow"], highlighted: ["LLMs", "Claude API", "Prompt Eng."] },
+  },
+  {
+    label: "Practices",
+    items: ["API Design", "System Design", "CI/CD", "TDD", "GitOps", "Microservices", "CQRS", "Event-Driven", "Serverless"],
+    highlighted: ["API Design"],
+    compact: { omit: ["GitOps", "CQRS", "Event-Driven"], append: [], highlighted: ["API Design"] },
+  },
+];
+
+const additionalSkillSections = [
+  { label: "Libraries", items: ["SQLAlchemy", "GORM", "Prisma", "Pydantic", "Axios", "Socket.io", "Pandas", "NumPy", "Boto3", "Jest"] },
+  { label: "Services", items: ["Stripe", "PayPal", "HyperWallet", "Twilio", "Algolia", "CloudSearch", "Contentful", "Sentry", "Datadog", "Shopify", "Squarespace", "Stytch"] },
+  { label: "Cloud", items: ["EC2", "S3", "SQS", "Lambda", "SNS", "SES", "Secrets Mgr", "EKS", "ECS", "ECR", "Step Functions", "WAF", "CloudFront", "CodeDeploy", "Terraform Cloud", "GitHub Actions"] },
+  { label: "Additional Skills", items: ["Distributed Systems", "Docker Compose", "Prometheus", "Grafana", "OpenAPI", "OAuth", "Git", "Playwright", "Pytest", "FFMPEG", "TensorFlow", "NLP"] },
+];
+
+export const compactSkillSections = coreSkillSections.map(section => ({
+  label: section.label,
+  items: section.items.filter(name => !section.compact.omit.includes(name)).concat(section.compact.append),
+  highlighted: section.compact.highlighted,
+}));
+
+// Existing batch configurations use these older names for canonical labels.
+export function normalizeSkillName(name: string): string {
+  if (name === "Node") return "Node.js";
+  if (name === "Claude") return "Claude API";
+  return name;
+}
+
 export const resumeData = {
   name: "Weylin Wagnon",
   title: "Senior Software Engineer | AI-Assisted Development | Backend & Full Stack",
@@ -12,18 +86,8 @@ export const resumeData = {
     phone: "(310) 855 4382",
   },
   skills: {
-    strong: [
-      "Go", "Python", "TypeScript", "JavaScript", "Node.js", "React", "Next.js",
-      "AWS (Lambda, API Gateway, S3, SQS, SNS)", "Docker", "Kubernetes", "Terraform",
-      "PostgreSQL", "DynamoDB", "MongoDB", "Redis", "REST APIs", "Microservices",
-      "FastAPI", "Express", "Gin", "CI/CD", "TDD", "Git", "Linux",
-    ],
-    experienced: [
-      "AI/ML (PyTorch, TensorFlow, Scikit-Learn)", "LLMs (Claude API, Ollama)", "Codex", "Cursor", "Gemini", "Instructor", "NLP",
-      "Distributed Systems", "Serverless", "Event-Driven Architecture", "CQRS", "GraphQL",
-      "WebSockets", "SQLAlchemy", "GORM", "Prisma", "Stripe", "Twilio", "Docker Compose",
-      "Nginx", "Prometheus", "OpenAPI", "Playwright", "Pytest", "Kafka",
-    ],
+    core: coreSkillSections,
+    additional: additionalSkillSections,
   },
   experience: [
     {
