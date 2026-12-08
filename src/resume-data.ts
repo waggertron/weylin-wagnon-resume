@@ -74,7 +74,7 @@ export function normalizeSkillName(name: string): string {
 
 export const resumeData = {
   name: "Weylin Wagnon",
-  title: "Senior Software Engineer | AI-Assisted Development | Backend & Full Stack",
+  title: "Senior Software Engineer | Applied AI & LLM Systems | Backend & Fullstack",
   tagline: "Let's build big, bold things, but let's never forget who we build them for",
   contact: {
     linkedin: "linkedin.com/in/weylin-wagnon",
@@ -92,6 +92,7 @@ export const resumeData = {
   experience: [
     {
       company: "Syntrologie AI",
+      description: "AI-powered commerce platform that helps brands personalize storefronts with conversational shopping assistants and product pages tailored to shopper intent.",
       role: "Senior Software Engineer",
       date: "2025 \u2013 Present",
       bullets: [
@@ -105,7 +106,7 @@ export const resumeData = {
     },
     {
       company: "Coinbase (Contract)",
-      role: "Senior Software Engineer, Content (FinTech)",
+      role: "Senior Software Engineer, Content",
       date: "2024",
       bullets: [
         "Reduced annual operating costs by over ~~$100k~~ by simplifying content models shared across business units, editorial teams, localization workflows, and partner integrations",
@@ -115,7 +116,7 @@ export const resumeData = {
     },
     {
       company: "Nivelo",
-      role: "Senior Software Engineer, Backend (FinTech)",
+      role: "Senior Software Engineer, Backend",
       date: "2023",
       bullets: [
         "Supported ~~$1B+/month~~ in payroll processing by upgrading core APIs for transaction validation, disbursement, and compliance reporting",
@@ -125,7 +126,7 @@ export const resumeData = {
     },
     {
       company: "One Finance",
-      role: "Senior Software Engineer, Platform (FinTech)",
+      role: "Senior Software Engineer, Platform",
       date: "2021 \u2013 2022",
       bullets: [
         "Prevented over ~~$40k/week~~ in fraud losses by implementing a real-time machine learning scoring API with TensorFlow, Python, and Flask to flag suspicious transactions",
@@ -135,7 +136,7 @@ export const resumeData = {
     },
     {
       company: "Whip Media",
-      role: "Backend Engineer (Media Tech)",
+      role: "Backend Engineer",
       date: "2019 \u2013 2021",
       bullets: [
         "Led development of the public TVDB v4 API serving ~~30B+ requests/month~~, preserving compatibility with v2 and v3 integrations and partner applications",
@@ -146,7 +147,7 @@ export const resumeData = {
     },
     {
       company: "Bitmob",
-      role: "Lead Engineer, Fullstack (Marketplace Tech)",
+      role: "Lead Engineer, Fullstack",
       date: "2018 \u2013 2019",
       bullets: [
         "Led full-stack development of a software contracting marketplace from inception to a ~~$4M valuation~~ at exit, using React, Node.js, Express, PostgreSQL, and AWS Lambda",
@@ -157,7 +158,7 @@ export const resumeData = {
     },
     {
       company: "Gravity Brands",
-      role: "Backend Software Engineer (eCommerce)",
+      role: "Backend Software Engineer",
       date: "2017 \u2013 2018",
       bullets: [
         "Supported ~~$45M/year~~ in e-commerce revenue by optimizing Django and Node.js services and leading a migration to AWS Lambda microservices with API Gateway",
@@ -165,7 +166,7 @@ export const resumeData = {
     },
     {
       company: "Codesmith",
-      role: "Director of Machine Learning (Education)",
+      role: "Director of Machine Learning",
       date: "2016 \u2013 2017",
       bullets: [
         "Created an advanced machine learning course for mid-to-senior engineers covering statistical learning and neural network models",
@@ -193,9 +194,9 @@ export const resumeData = {
   },
   education: {
     school: "UC San Diego",
-    degree: "BS Human Biology",
+    degree: "Human Biology",
     note: "it was fascinating though!",
     date: "2008 \u2013 2012",
   },
-  interests: "Writing, trust engineering, HCI, distributed systems, poetry, typography, standup comedy, evolutionary psychology, behavioral economics, lockpicking, generative art, high fives after shipping",
+  interests: "Writing, trust engineering, HCI, poetry, standup comedy, evolutionary psychology, behavioral economics, lockpicking",
 };

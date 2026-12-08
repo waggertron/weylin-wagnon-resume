@@ -253,6 +253,12 @@ const s = StyleSheet.create({
   expEntry: {
     marginBottom: 4,
   },
+  expDescription: {
+    fontSize: 9,
+    color: mutedText,
+    lineHeight: 1.4,
+    marginBottom: 4,
+  },
   expHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -428,6 +434,7 @@ export const Resume = ({ titleOverride, highlightSkillsOverride }: ResumeProps =
                   </View>
                   {exp.date ? <Text style={s.expDate}>{exp.date}</Text> : null}
                 </View>
+                {exp.description ? <Text style={s.expDescription}>{exp.description}</Text> : null}
                 {exp.bullets.map((bullet, j) => (
                   <Bullet key={j} text={bullet} />
                 ))}

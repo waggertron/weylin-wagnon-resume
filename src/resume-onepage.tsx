@@ -228,6 +228,12 @@ const s = StyleSheet.create({
     flexDirection: "row",
     marginBottom: 1.5,
   },
+  expDescription: {
+    fontSize: 8.5,
+    color: mutedText,
+    lineHeight: 1.4,
+    marginBottom: 4,
+  },
   bulletChar: {
     width: 10,
     fontSize: 8,
@@ -292,6 +298,7 @@ const Pill = ({ text, highlight }: { text: string; highlight?: boolean }) => (
 const featured = [
   {
     company: "Syntrologie AI",
+    description: resumeData.experience[0].description,
     role: "Lead Full Stack Engineer (AI)",
     date: "2025 – Present",
     bullets: [
@@ -301,7 +308,7 @@ const featured = [
   },
   {
     company: "Coinbase (Contract)",
-    role: "Senior Software Engineer, Content (FinTech)",
+    role: "Senior Software Engineer, Content",
     date: "2024",
     bullets: [
       "Cut annual operating costs over ~~$100k~~ by streamlining the content modeling framework across business units, editorial, and localization workflows, with zero-downtime cache and firewall replacement at peak traffic",
@@ -309,7 +316,7 @@ const featured = [
   },
   {
     company: "Nivelo",
-    role: "Senior Software Engineer, Backend (FinTech)",
+    role: "Senior Software Engineer, Backend",
     date: "2023",
     bullets: [
       "Enabled reliable processing of ~~$1B+/month~~ in payroll by leading core backend API upgrades, and modernized a legacy monolith into independently deployable, versioned service modules",
@@ -317,7 +324,7 @@ const featured = [
   },
   {
     company: "One Finance",
-    role: "Senior Software Engineer, Platform (FinTech)",
+    role: "Senior Software Engineer, Platform",
     date: "2021 – 2022",
     bullets: [
       "Prevented over ~~$40k/week~~ in fraud losses with a real-time TensorFlow detection API, and blocked credential-stuffing attacks via a low-latency Go WAF on AWS WAF, Lambda, and Redis",
@@ -325,7 +332,7 @@ const featured = [
   },
   {
     company: "Whip Media",
-    role: "Backend Engineer (Media Tech)",
+    role: "Backend Engineer",
     date: "2019 – 2021",
     bullets: [
       "Scaled the public TVDB v4 API to ~~30B+ requests/month~~ with full v2/v3 backward compatibility, and decomposed 2 cornerstone monoliths into horizontally scalable microservices",
@@ -422,6 +429,7 @@ export const ResumeOnePage = () => {
                   </View>
                   <Text style={s.expDate}>{exp.date}</Text>
                 </View>
+                {exp.description ? <Text style={s.expDescription}>{exp.description}</Text> : null}
                 {exp.bullets.map((bullet, j) => (
                   <Bullet key={j} text={bullet} />
                 ))}
